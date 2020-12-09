@@ -12,6 +12,8 @@ I will refer to my file as `MyFaction Unit Table.hpp`.
 
 2. In the `Master Unit Table.hpp` file, put a `#include` with the filename that you just created. Mine will be `#include "MyFaction Unit Table.hpp"`
 
+Ideally, this is where you should place all the faction tables for the specific addon you want to support.
+
 
 
 
@@ -31,6 +33,7 @@ I will refer to my file as `MyFaction Unit Table.hpp`.
 ]
 ```
 ## Adding Vehicles To Your Table (OPTIONAL):
+It is important to note that these vehicles are optional. Any support that uses vehicles will default to vanilla vehicles most of the time if a problem is encountered such as a vehicle being undefined. If you do want a vehicle to be undefined and revert to vanilla, use `""` in its place in the vehicle array. If you want no vehicles at all, just don't even add a vehicle array to the faction table.
 1. Start by adding an array within the table:
 ```cpp
 #define MY_FACTION_UNITS \
@@ -42,7 +45,7 @@ I will refer to my file as `MyFaction Unit Table.hpp`.
 ]
 ```
 2. Read note 3 to understand the array context
-3. I'm going to add a Light Car and a Heavy Car to my vehicle array
+3. I'm going to add a complete list to my vehicle array
 ```cpp
 #define MY_FACTION_UNITS \
 [\
@@ -82,7 +85,26 @@ Alternate Syntax (**SEE NOTE 4**) for having multiple vehicle classes for a vehi
 ]
 ```
 
-4. 
+
+## Implementing Your Faction:
+Now begins the tedious part. All of the obtuse nature of this is because of limitations with Arma 3's Mission Parameter framework. Something that I will likely circumvent in the future, but for now...
+1. Navigate to the `Headers\Faction Headers\Define Factions.hpp`. You'll find 3 #defines inside: `FACTION_COUNT`, `FACTION_STRINGS`, and `FACTION_VARS`. These defines need to remain synced to each other (particularly `FACTION_STRINGS` and `FACTION_VARS`) for proper operation. 
+2. Start by adding a new number to the bottom of `FACTION_COUNT`:
+
+**BEFORE:**
+```cpp
+...
+62,\
+63
+```
+**AFTER:**
+```cpp
+...
+62,\
+63,\
+64
+```
+3. Now add a string name to the `FACTION_STRINGS` list. This is what will show up in the mission parameter selection list.
 
 ## Notes:
 1. Tables are separated between infantry classnames and a vehicle array filled with the vehicle classnames. The vehicle array can be anywhere in the table but I put it at the bottom for neatness sake. I also used multi-line #defines (read about it [here](https://community.bistudio.com/wiki/PreProcessor_Commands#Multi-line)) for this reason also. Basically, where you want the `#define` to end, don't add a `\`. Every other line you want to be a part of the `#define` needs one. If you understand none of that then just reference the vanilla tables I made in terms of where `\` are [placed](https://github.com/Ansible2/Arma-3-Survival/blob/4643539131b756c49ce00ca540fd0f6d4fe08fa1/Headers/Faction%20Headers/Unit%20Tables/vanillaUnitTables.hpp#L26)
