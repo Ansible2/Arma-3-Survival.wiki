@@ -41,10 +41,51 @@ I will refer to my file as `MyFaction Unit Table.hpp`.
     ]\
 ]
 ```
-2. 
+2. Read note 3 to understand the array context
+3. I'm going to add a Light Car and a Heavy Car to my vehicle array
+```cpp
+#define MY_FACTION_UNITS \
+[\
+    "B_Soldier_A_F",\
+    "B_soldier_AAR_F",\
+    [\
+        "B_LSV_01_armed_F",\  // Light Car
+        "B_MRAP_01_hmg_F",\   // Heavy Car
+        "B_APC_Wheeled_01_cannon_F",\  // Light Armor
+        "B_MBT_01_cannon_F",\   // Heavy Armor
+        "B_Heli_Transport_01_F",\   // Transport Helicopter
+        "B_T_VTOL_01_vehicle_F",\   // Cargo Aircraft
+        "B_Plane_CAS_01_F",\   // CAS Plane
+        "B_Heli_Attack_01_dynamicLoadout_F",\   // Attack Helicopter
+        "B_T_VTOL_01_armed_F"\   // Heavy Gunship
+    ]\
+]
+```
 
+Alternate Syntax (**SEE NOTE 4**) for having multiple vehicle classes for a vehicle type section
+```cpp
+#define MY_FACTION_UNITS \
+[\
+    "B_Soldier_A_F",\
+    "B_soldier_AAR_F",\
+    [\
+        ["B_LSV_01_armed_F","B_MRAP_01_hmg_F"],\ // Either one can spawn for a Light car
+        ["B_MRAP_01_hmg_F","B_LSV_01_armed_F"],\ // Either one can spawn for a Heavy car
+        "B_APC_Wheeled_01_cannon_F",\
+        "B_MBT_01_cannon_F",\
+        "B_Heli_Transport_01_F",\
+        "B_T_VTOL_01_vehicle_F",\
+        "B_Plane_CAS_01_F",\
+        "B_Heli_Attack_01_dynamicLoadout_F",\
+        "B_T_VTOL_01_armed_F"\
+    ]\
+]
+```
+
+4. 
 
 ## Notes:
 1. Tables are separated between infantry classnames and a vehicle array filled with the vehicle classnames. The vehicle array can be anywhere in the table but I put it at the bottom for neatness sake. I also used multi-line #defines (read about it [here](https://community.bistudio.com/wiki/PreProcessor_Commands#Multi-line)) for this reason also. Basically, where you want the `#define` to end, don't add a `\`. Every other line you want to be a part of the `#define` needs one. If you understand none of that then just reference the vanilla tables I made in terms of where `\` are [placed](https://github.com/Ansible2/Arma-3-Survival/blob/4643539131b756c49ce00ca540fd0f6d4fe08fa1/Headers/Faction%20Headers/Unit%20Tables/vanillaUnitTables.hpp#L26)
 2. The simplest way to get classnames is to load in the editor, find the units you want, drop them down, select those you want, and `right-click` -> `Log` -> `Log Classes To Clipboard`. [3den Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=623475643) has a wonderful option to do this (in the same Log menu) and includes the `""` already.
 3. The vehicle array within a table is divided into **9** possible sections. These are (in order): **Light Cars**, **Heavy Cars** (MRAPs), **Light Armor** (APCs & IFVs), **Heavy Armor** (Tanks), **Transport Helicopter** (Something to carry troops, preferably with door gunners to be used with supports, but not required), **Cargo/Transport Aircraft** (To be used for paratroopers and dropping off supplies, can be fixed wing or rotary, should have seats for troops), **CAS Plane** (should have rocket pods), **Attack Helicopter** (Only add helicopters with turrets that can rotate to a significant degree so that the helicopter gunner support can work as intended), **Heavy Gunship** (AC-130 type aircraft).
+4. Lets say you want to use multiple classes for a vehicle type, such as wanting two different cars to be able to spawn for Light Cars, just change the vehicle array's entry for that section into an array and place all the classes into the sub-array.
