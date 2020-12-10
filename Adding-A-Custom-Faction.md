@@ -18,7 +18,7 @@ Ideally, this file you just created is where you should place all the faction ta
 
 
 ## Adding Infantry To Your Table:
-1. Begin by thinking of a name for your table to be used with `#define` **SEE NOTE 1**. I'll title mine `MY_FACTION_UNITS`. Then create an array for it as seen below.:
+1. Begin by thinking of a name for your table to be used with `#define` **SEE NOTE 1**. I'll title mine `MY_FACTION_UNITS`. Then create an array for it as seen below:
 ```cpp
 #define MY_FACTION_UNITS \
 [\
