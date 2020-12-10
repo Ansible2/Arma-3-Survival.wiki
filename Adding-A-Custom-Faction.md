@@ -88,7 +88,7 @@ Alternate Syntax (**SEE NOTE 4**) for having multiple vehicle classes for a vehi
 
 ## Implementing Your Faction:
 Now begins the tedious part. All of the obtuse nature of this is because of limitations with Arma 3's Mission Parameter framework. Something that I will likely circumvent in the future, but for now...
-1. Navigate to the `Headers\Faction Headers\Define Factions.hpp`. You'll find 3 #defines inside: `FACTION_COUNT`, `FACTION_STRINGS`, and `FACTION_VARS`. These defines need to remain synced to each other (particularly `FACTION_STRINGS` and `FACTION_VARS`) for proper operation. 
+1. Navigate to the `Headers\Faction Headers\Define Factions.hpp`. You'll find 3 #defines inside: `FACTION_COUNT`, `FACTION_STRINGS`, and `FACTION_VARS`. These defines need to remain synced to each other (particularly `FACTION_STRINGS` and `FACTION_VARS`) for proper operation (**SEE NOTE 5**). 
 2. Start by adding a new number to the bottom of `FACTION_COUNT`:
 
 **BEFORE:**
@@ -106,8 +106,40 @@ Now begins the tedious part. All of the obtuse nature of this is because of limi
 ```
 3. Now add a string name to the `FACTION_STRINGS` list. This is what will show up in the mission parameter selection list.
 
+**BEFORE:**
+```cpp
+...
+"Zombies & Demons - Spider Zombies", \
+"Zombies & Demons - Walkers"
+```
+
+**AFTER:**
+```cpp
+...
+"Zombies & Demons - Spider Zombies", \
+"Zombies & Demons - Walkers",\
+"My Faction Name"\
+```
+4. And lastly, add that #define you made earlier for your faction to the `FACTION_VARS` #define array.
+**BEFORE:**
+```cpp
+...
+ZND_SPIDERS,\
+ZND_WALKERS \
+```
+
+**AFTER:**
+```cpp
+...
+ZND_SPIDERS,\
+ZND_WALKERS,\
+MY_FACTION_UNITS \
+```
+5. Profit
+
 ## Notes:
 1. Tables are separated between infantry classnames and a vehicle array filled with the vehicle classnames. The vehicle array can be anywhere in the table but I put it at the bottom for neatness sake. I also used multi-line #defines (read about it [here](https://community.bistudio.com/wiki/PreProcessor_Commands#Multi-line)) for this reason also. Basically, where you want the `#define` to end, don't add a `\`. Every other line you want to be a part of the `#define` needs one. If you understand none of that then just reference the vanilla tables I made in terms of where `\` are [placed](https://github.com/Ansible2/Arma-3-Survival/blob/4643539131b756c49ce00ca540fd0f6d4fe08fa1/Headers/Faction%20Headers/Unit%20Tables/vanillaUnitTables.hpp#L26)
 2. The simplest way to get classnames is to load in the editor, find the units you want, drop them down, select those you want, and `right-click` -> `Log` -> `Log Classes To Clipboard`. [3den Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=623475643) has a wonderful option to do this (in the same Log menu) and includes the `""` already.
 3. The vehicle array within a table is divided into **9** possible sections. These are (in order): **Light Cars**, **Heavy Cars** (MRAPs), **Light Armor** (APCs & IFVs), **Heavy Armor** (Tanks), **Transport Helicopter** (Something to carry troops, preferably with door gunners to be used with supports, but not required), **Cargo/Transport Aircraft** (To be used for paratroopers and dropping off supplies, can be fixed wing or rotary, should have seats for troops), **CAS Plane** (should have rocket pods), **Attack Helicopter** (Only add helicopters with turrets that can rotate to a significant degree so that the helicopter gunner support can work as intended), **Heavy Gunship** (AC-130 type aircraft).
 4. Lets say you want to use multiple classes for a vehicle type, such as wanting two different cars to be able to spawn for Light Cars, just change the vehicle array's entry for that section into an array and place all the classes into the sub-array.
+5. When I say that the lists need to be synched, I mean that the count of `FACTION_COUNT` (which starts from 0) should match the number of entries in `FACTION_STRINGS` and `FACTION_VARS`. `FACTION_VARS` and `FACTION_STRINGS` should directly correlate. So for a given spot in the faction strings list, the faction var to use for that string needs to be at the same index in the faction vars array.
