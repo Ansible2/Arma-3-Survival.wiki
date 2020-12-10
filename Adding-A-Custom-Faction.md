@@ -124,7 +124,9 @@ Now begins the tedious part. All of the obtuse nature of this is because of limi
 
 **BEFORE:**
 ```cpp
+#define FACTION_VARS \
 [ \
+    ...
     ...
     ZND_SPIDERS,\
     ZND_WALKERS
@@ -135,6 +137,7 @@ Now begins the tedious part. All of the obtuse nature of this is because of limi
 ```cpp
 #define FACTION_VARS \
 [ \
+    ...
     ...
     ZND_SPIDERS,\
     ZND_WALKERS,\
