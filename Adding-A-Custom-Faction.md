@@ -124,17 +124,22 @@ Now begins the tedious part. All of the obtuse nature of this is because of limi
 
 **BEFORE:**
 ```cpp
-...
-ZND_SPIDERS,\
-ZND_WALKERS \
+[ \
+    ...
+    ZND_SPIDERS,\
+    ZND_WALKERS
+]
 ```
 
 **AFTER:**
 ```cpp
-...
-ZND_SPIDERS,\
-ZND_WALKERS,\
-MY_FACTION_UNITS \
+#define FACTION_VARS \
+[ \
+    ...
+    ZND_SPIDERS,\
+    ZND_WALKERS,\
+    MY_FACTION_UNITS \
+]
 ```
 5. Profit
 
