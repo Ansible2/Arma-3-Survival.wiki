@@ -121,6 +121,7 @@ Now begins the tedious part. All of the obtuse nature of this is because of limi
 "My Faction Name"\
 ```
 4. And lastly, add that #define you made earlier for your faction to the `FACTION_VARS` #define array.
+
 **BEFORE:**
 ```cpp
 ...
