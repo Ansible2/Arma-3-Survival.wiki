@@ -12,7 +12,7 @@ I will refer to my file as `MyFaction Unit Table.hpp`.
 
 2. In the `Master Unit Table.hpp` file, put a `#include` with the filename that you just created. Mine will be `#include "MyFaction Unit Table.hpp"`
 
-Ideally, this is where you should place all the faction tables for the specific addon you want to support.
+Ideally, this file you just created is where you should place all the faction tables for the specific addon you want to support.
 
 
 
