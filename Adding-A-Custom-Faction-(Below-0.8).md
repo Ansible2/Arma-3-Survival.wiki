@@ -1,3 +1,5 @@
+This will apply to any version below 0.8; you can still reuse any factions made in this format for the newer version, just need to copy-paste a bit.
+
 ## Files To Edit:
 * `Headers\Faction Headers\Unit Tables\Master Unit Table.hpp`
 * `Headers\Faction Headers\Define Factions.hpp`
