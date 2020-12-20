@@ -45,7 +45,18 @@ class myFaction_faction
    displayName = "myMod - My Faction";
 };
 ```
-3. Add infantry to your table (**SEE NOTE 3**)
+3. Add infantry to your table by creating an array property `infantry[]` in the class as can be seen below. You can then add the unit classnames (as strings) to the `infantry[]` property. (**SEE NOTE 3**)
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+};
+```
+
 
 
 
@@ -63,4 +74,4 @@ class myFaction_faction
 ## Notes:
 1. You'll notice I added `_faction` to the end of the class name, this is just my naming scheme to help distinguish between actual factions and base classes which I add `_base` to the end of. You can do the same or don't; it's up to you.
 2. This `displayName` string entry for the faction class is what will show up in mission parameter menu.
-3. Infantry are the only required entry in a faction class to viable
+3. Infantry are the only required entry in order for a faction class to be viable. The simplest way to get classnames is to load in the editor, find the units you want, drop them down, select them, and `right-click` -> `Log` -> `Log Classes To Clipboard`. [3den Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=623475643) has a wonderful option to do this (in the same Log menu) and includes the `""` already.
