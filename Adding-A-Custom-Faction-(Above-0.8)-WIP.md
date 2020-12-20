@@ -45,7 +45,7 @@ class myFaction_faction
    displayName = "myMod - My Faction";
 };
 ```
-3. Add infantry to your table by creating an array property `infantry[]` in the class as can be seen below. You can then add the unit classnames (as strings) to the `infantry[]` property. (**SEE NOTE 3**)
+3. Add infantry to your table by creating an array property `infantry[]` in the class as can be seen below. You can then add the unit classnames (as strings) to the `infantry[]` property. I added two units as infantry, `"I_Soldier_A_F"` and `"I_Soldier_AAR_F"` (**SEE NOTE 3**)
 ```cpp
 class myFaction_faction
 {
@@ -57,8 +57,9 @@ class myFaction_faction
 };
 ```
 
-
-
+## Adding your faction to the selection list:
+1. Navigate to `Headers\descriptionEXT\Faction Headers\Define Factions.hpp`
+2. In the `#define FACTION_COUNT`
 
 
 
