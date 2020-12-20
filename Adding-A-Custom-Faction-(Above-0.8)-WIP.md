@@ -59,10 +59,38 @@ class myFaction_faction
 
 ## Adding your faction to the selection list:
 1. Navigate to `Headers\descriptionEXT\Faction Headers\Define Factions.hpp`
-2. In the `#define FACTION_COUNT`
+2. In the `#define FACTION_COUNT` list add a new iteration of the highest number by one:
 
+**BEFORE:**
+```cpp
+...
+62,\
+63
+```
+**AFTER:**
+```cpp
+...
+62,\
+63,\
+64
+```
 
+3. In the `#define FACTION_STRINGS` list add the `displayName` property of your faction anywhere in the list (.
 
+**BEFORE:**
+```cpp
+...
+   "Zombies & Demons - Spider Zombies", \
+   "Zombies & Demons - Walkers"
+```
+**AFTER:**
+```cpp
+...
+   "Zombies & Demons - Spider Zombies", \
+   "Zombies & Demons - Walkers", \
+   "myMod - My Faction"
+```
+5. Now your faction should be implemented.
 
 
 
@@ -76,3 +104,4 @@ class myFaction_faction
 1. You'll notice I added `_faction` to the end of the class name, this is just my naming scheme to help distinguish between actual factions and base classes which I add `_base` to the end of. You can do the same or don't; it's up to you.
 2. This `displayName` string entry for the faction class is what will show up in mission parameter menu.
 3. Infantry are the only required entry in order for a faction class to be viable. The simplest way to get classnames is to load in the editor, find the units you want, drop them down, select them, and `right-click` -> `Log` -> `Log Classes To Clipboard`. [3den Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=623475643) has a wonderful option to do this (in the same Log menu) and includes the `""` already.
+4. 
