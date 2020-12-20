@@ -1,0 +1,66 @@
+This will apply to any version above 0.8 (for now). It is not a difficult task, however, it is tedious when doing a mod the size of CUP.
+
+## Files To Edit:
+* `Headers\descriptionEXT\Faction Headers\Faction Master.hpp`
+* `Headers\descriptionEXT\Faction Headers\Define Factions.hpp`
+
+## Create A Table File:
+In this hypothetical, the faction I am adding will be called `MyFaction`.
+
+1. Create a header (.hpp or .h) file in `Headers\descriptionEXT\Faction Headers` folder. This is where you will put the information for the faction.
+I will refer to my file as `MyFaction Unit Table.hpp`.
+
+2. In the `Faction Master.hpp` file, put a `#include` with the filename that you just created. Mine will be `#include "MyFaction Unit Table.hpp"`
+
+**BEFORE:**
+```cpp
+...
+#include "Zombies And Demons Unit Table.hpp"
+#include "CUP Unit Table.hpp"
+```
+
+**AFTER:**
+```cpp
+...
+#include "Zombies And Demons Unit Table.hpp"
+#include "CUP Unit Table.hpp"
+#include "MyFaction Unit Table.hpp"
+```
+
+Ideally, this file you just created is where you should place all the faction tables for the specific addon you want to support.
+
+
+## Create Your First Custom Faction:
+
+1. Now define a class for your faction (**SEE NOTE 1**)
+```cpp
+class myFaction_faction
+{
+};
+```
+2. Give the faction a name in with an entry for `displayName` (**SEE NOTE 2**)
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+};
+```
+3. Add infantry to your table (**SEE NOTE 3**)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Notes:
+1. You'll notice I added `_faction` to the end of the class name, this is just my naming scheme to help distinguish between actual factions and base classes which I add `_base` to the end of. You can do the same or don't; it's up to you.
+2. This `displayName` string entry for the faction class is what will show up in mission parameter menu.
+3. Infantry are the only required entry in a faction class to viable
