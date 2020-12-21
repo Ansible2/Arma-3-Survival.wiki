@@ -359,7 +359,7 @@ You'll see that under the BAF Multicam faction `CUP_BAF_MTP_faction` I defined a
 
 https://github.com/Ansible2/Arma-3-Survival/blob/c0b8631978cbed9c4f49694f1b5a6e23351ee142/Headers/descriptionEXT/Faction%20Headers/CUP%20Unit%20Table.hpp#L232
 
-Using inheritance (`class classToInherit : classToInheritFrom`) I was able to share the desert painted vehicles between both the Multicam infantry and the Desert camo infantry for the BAF. Their infantry are not shared as I made an entry specifically in the `CUP_BAF_DES_faction` for the `infantry[]` array. 
+Using inheritance (`class classToInherit : classToInheritFrom`) I was able to share the desert painted vehicles between both the Multicam infantry and the Desert camo infantry for the BAF. Their infantry are not shared as I made an entry specifically in the `CUP_BAF_DES_faction` for the `infantry[]` array that then overwrites anything inherited for that property.
 
 ## Notes:
 1. You'll notice I added `_faction` to the end of the class name, this is just my naming scheme to help distinguish between actual factions and base classes which I add `_base` to the end of. You can do the same or don't; it's up to you.
