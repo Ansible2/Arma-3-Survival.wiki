@@ -174,7 +174,7 @@ class myFaction_faction
    };
 };
 ```
-5. Next we have the `transportHelicopters[]` property. _WARNING:_ Transport helicopters are what are used for the door gunner support. Your FIRST ENTRY in the array will the the one selected for this support. Make sure there is at least on turret on the left-hand side of the aircraft or it will greatly diminish the utility of the support. If not turrets are present on this vehicle, a default fall through vehicle will be used instead. (**SEE NOTE 5**)
+5. Next we have the `transportHelicopters[]` property. _WARNING:_ Transport helicopters are what are used for the door gunner support. Your FIRST ENTRY in the array will the the one selected for this support. Make sure there is at least one turret on the left-hand side of the aircraft or it will greatly diminish the utility of the support. If not turrets are present on this vehicle, a default fall through vehicle will be used instead. (**SEE NOTE 5**)
 ```cpp
 class myFaction_faction
 {
@@ -202,6 +202,38 @@ class myFaction_faction
    };
 };
 ```
+6. Another entry to add is the `cargoAircraft[]` property. These can be comprised of either fixed or rotary wing aircraft. _CAUTION:_ contrary to the name, these should still ideally have troop seats as they are used for paratroopers. While they are also used for supply drops, they do not need a dedicated cargo space such as Vehicle In Vehicle. It's mostly and aesthetic choice beyond the seats.
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+   lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+   heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+   lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+   heavyArmor[] = {
+      "I_MBT_03_cannon_F"
+   };
+   transportHelicopters[] = {
+      "I_Heli_light_03_unarmed_F"
+   };
+   cargoAircraft[] = {
+      "I_Heli_Transport_02_F"
+   };
+};
+```
+
 
 
 
