@@ -346,15 +346,17 @@ class myFaction_faction
 };
 ```
 
-## inheritance:
+## Inheritance:
 If you know how to use it already, then I'm sure you can see the potential to save time already, if not, read on.
 
 Inheritance is a simple thing in making classes that allows you to use/copy properties from one class into another so you only need to write something once instead of say 10 times when a bunch of other classes have the same value for the same property.
 
 For example, take a look at what could have been the travesty of CUP factions for the British Armed Forces:
+
 https://github.com/Ansible2/Arma-3-Survival/blob/c0b8631978cbed9c4f49694f1b5a6e23351ee142/Headers/descriptionEXT/Faction%20Headers/CUP%20Unit%20Table.hpp#L136
 
 You'll see that under the BAF Multicam faction `CUP_BAF_MTP_faction` I defined a bunch of vehicles. However, I did something different with the Desert camo BAF class.
+
 https://github.com/Ansible2/Arma-3-Survival/blob/c0b8631978cbed9c4f49694f1b5a6e23351ee142/Headers/descriptionEXT/Faction%20Headers/CUP%20Unit%20Table.hpp#L232
 
 Using inheritance (`class classToInherit : classToInheritFrom`) I was able to share the desert painted vehicles between both the Multicam infantry and the Desert camo infantry for the BAF. Their infantry are not shared as I made an entry specifically in the `CUP_BAF_DES_faction` for the `infantry[]` array. 
