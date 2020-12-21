@@ -109,7 +109,7 @@ class myFaction_faction
    };
 };
 ```
-2. Heavy cars are what you would expect, MRAPs or up armored vehicles that use some wort of protection for their turrets but aren't quite on par with IFVs or APCs. just like with light cars, we add a property array `heavyCars[]` to the faction class with the vehicle classnames.
+2. Heavy cars are what you would expect, MRAPs or up armored vehicles that use some sort of protection for their turrets but aren't quite on par with IFVs or APCs. just like with light cars, we add a property array `heavyCars[]` to the faction class with the vehicle classnames.
 ```cpp
 class myFaction_faction
 {
