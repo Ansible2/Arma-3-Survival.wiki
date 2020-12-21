@@ -104,7 +104,7 @@ class myFaction_faction
       "I_Soldier_A_F",
       "I_Soldier_AAR_F"
    };
-    lightCars[] = {
+   lightCars[] = {
       "B_T_LSV_01_armed_F"
    };
 };
@@ -118,10 +118,10 @@ class myFaction_faction
       "I_Soldier_A_F",
       "I_Soldier_AAR_F"
    };
-    lightCars[] = {
+   lightCars[] = {
       "B_T_LSV_01_armed_F"
    };
-    heavyCars[] = {
+   heavyCars[] = {
       "I_MRAP_03_gmg_F",
       "I_MRAP_03_hmg_F"
    };
@@ -136,23 +136,79 @@ class myFaction_faction
       "I_Soldier_A_F",
       "I_Soldier_AAR_F"
    };
-    lightCars[] = {
+   lightCars[] = {
       "B_T_LSV_01_armed_F"
    };
-    heavyCars[] = {
+   heavyCars[] = {
       "I_MRAP_03_gmg_F",
       "I_MRAP_03_hmg_F"
    };
-    lightArmor[] = {
+   lightArmor[] = {
       "I_APC_Wheeled_03_cannon_F",
       "I_APC_tracked_03_cannon_F"
    };
 };
 ```
+4. Lastly for the land vehicles, we have the `heavyArmor[]` property. Simply put, these are tanks for me.
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+   lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+   heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+   lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+   heavyArmor[] = {
+      "I_MBT_03_cannon_F"
+   };
+};
+```
+5. Next we have the `transportHelicopters[]` property. _WARNING:_ Transport helicopters are what are used for the door gunner support. Your FIRST ENTRY in the array will the the one selected for this support. Make sure there is at least on turret on the left-hand side of the aircraft or it will greatly diminish the utility of the support. If not turrets are present on this vehicle, a default fall through vehicle will be used instead. (**SEE NOTE 5**)
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+   lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+   heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+   lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+   heavyArmor[] = {
+      "I_MBT_03_cannon_F"
+   };
+   transportHelicopters[] = {
+      "I_Heli_light_03_unarmed_F"
+   };
+};
+```
+
+
 
 
 ## Notes:
 1. You'll notice I added `_faction` to the end of the class name, this is just my naming scheme to help distinguish between actual factions and base classes which I add `_base` to the end of. You can do the same or don't; it's up to you.
 2. This `displayName` string entry for the faction class is what will show up in mission parameter menu.
 3. Infantry are the only required entry in order for a faction class to be viable. The simplest way to get classnames is to load in the editor, find the units you want, drop them down, select them, and `right-click` -> `Log` -> `Log Classes To Clipboard`. [3den Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=623475643) has a wonderful option to do this (in the same Log menu) and includes the `""` already.
-4. You'll notice the use of `\` after every line in a list except for the last one. Keep this up in order for multiline `#defines` to work. You can read about them [here](https://community.bistudio.com/wiki/PreProcessor_Commands#Multi-line)
+4. You'll notice the use of `\` after every line in a list except for the last one. Keep this up in order for multiline `#defines` to work. You can read about them [here](https://community.bistudio.com/wiki/PreProcessor_Commands#Multi-line).
+5. While only the first entry in `transportHelicopters[]` matters at the moment, you may want to go ahead and add in multiple entries still for the array. In the future, these vehicles will be used for more then just the door gunner support.
