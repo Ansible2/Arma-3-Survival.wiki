@@ -109,9 +109,46 @@ class myFaction_faction
    };
 };
 ```
-
-
-
+2. Heavy cars are what you would expect, MRAPs or up armored vehicles that use some wort of protection for their turrets but aren't quite on par with IFVs or APCs. just like with light cars, we add a property array `heavyCars[]` to the faction class with the vehicle classnames.
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+    lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+    heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+};
+```
+3. Light armor is again nothing special. Vehicles that are not tanks but also not 4-wheeled cars with armor (IFVs & APCs). Here, we use the `lightArmor[]` property.
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+    lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+    heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+    lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+};
+```
 
 
 ## Notes:
