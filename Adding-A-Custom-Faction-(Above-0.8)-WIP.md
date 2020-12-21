@@ -27,7 +27,7 @@ I will refer to my file as `MyFaction Unit Table.hpp`.
 #include "MyFaction Unit Table.hpp"
 ```
 
-Ideally, this file you just created is where you should place all the faction tables for the specific addon you want to support.
+Ideally, this file you just created is where you should place all the faction classes for the specific addon you want to support.
 
 
 ## Create Your First Custom Faction:
@@ -233,8 +233,118 @@ class myFaction_faction
    };
 };
 ```
+7. Then there are `casAircraft[]`. These are what will be selected from whenever a CAS support is called. _WARNING:_ There are three requirements as of 0.8 for CAS aircraft. They need to fixed wing, they need to have a gun/canon, and they need to support pylons.
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+   lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+   heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+   lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+   heavyArmor[] = {
+      "I_MBT_03_cannon_F"
+   };
+   transportHelicopters[] = {
+      "I_Heli_light_03_unarmed_F"
+   };
+   cargoAircraft[] = {
+      "I_Heli_Transport_02_F"
+   };
+   casAircraft[] = {
+      "I_Plane_Fighter_03_dynamicLoadout_F"
+   };
+};
+```
+8. Now we have the `attackHelicopters[]`. _CAUTION:_ Attack helicopters are used for the attack helicopter gunner support. As with the door gunner support, your first entry is the one (as of 0.8.1) that will be used for the support. However, you should only select helicopters that have a turret with a significant range of motion or 360 turret rotation. This is so that when the helicopter is orbiting the play area, a player can actually aim towards the center. (**SEE NOTE 6**)
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+   lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+   heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+   lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+   heavyArmor[] = {
+      "I_MBT_03_cannon_F"
+   };
+   transportHelicopters[] = {
+      "I_Heli_light_03_unarmed_F"
+   };
+   cargoAircraft[] = {
+      "I_Heli_Transport_02_F"
+   };
+   casAircraft[] = {
+      "I_Plane_Fighter_03_dynamicLoadout_F"
+   };
+   attackHelicopters[] = {
+      "O_Heli_Attack_02_dynamicLoadout_black_F"
+   };
+};
+```
 
-
+9. Lastly we have a very obscure property that you probably won't use, `heavyGunships[]`. Gunships are the AC-130 type aircraft. You probably don't have a replacement for the Black Fish in this case, and will just not need to add the property to the class at all.
+```cpp
+class myFaction_faction
+{
+   displayName = "myMod - My Faction";
+   infantry[] = {
+      "I_Soldier_A_F",
+      "I_Soldier_AAR_F"
+   };
+   lightCars[] = {
+      "B_T_LSV_01_armed_F"
+   };
+   heavyCars[] = {
+      "I_MRAP_03_gmg_F",
+      "I_MRAP_03_hmg_F"
+   };
+   lightArmor[] = {
+      "I_APC_Wheeled_03_cannon_F",
+      "I_APC_tracked_03_cannon_F"
+   };
+   heavyArmor[] = {
+      "I_MBT_03_cannon_F"
+   };
+   transportHelicopters[] = {
+      "I_Heli_light_03_unarmed_F"
+   };
+   cargoAircraft[] = {
+      "I_Heli_Transport_02_F"
+   };
+   casAircraft[] = {
+      "I_Plane_Fighter_03_dynamicLoadout_F"
+   };
+   attackHelicopters[] = {
+      "O_Heli_Attack_02_dynamicLoadout_black_F"
+   };
+   heavyGunships[] = {
+      "B_T_VTOL_01_armed_F"
+   };
+};
+```
 
 
 
@@ -244,3 +354,4 @@ class myFaction_faction
 3. Infantry are the only required entry in order for a faction class to be viable. The simplest way to get classnames is to load in the editor, find the units you want, drop them down, select them, and `right-click` -> `Log` -> `Log Classes To Clipboard`. [3den Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=623475643) has a wonderful option to do this (in the same Log menu) and includes the `""` already.
 4. You'll notice the use of `\` after every line in a list except for the last one. Keep this up in order for multiline `#defines` to work. You can read about them [here](https://community.bistudio.com/wiki/PreProcessor_Commands#Multi-line).
 5. While only the first entry in `transportHelicopters[]` matters at the moment, you may want to go ahead and add in multiple entries still for the array. In the future, these vehicles will be used for more then just the door gunner support.
+6. If you want to be safe with attack helicopters, use ones that support pylons as I may end up changing them to this in the future.
