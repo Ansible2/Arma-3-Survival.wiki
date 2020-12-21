@@ -38,7 +38,7 @@ class myFaction_faction
 {
 };
 ```
-2. Give the faction a name in with an entry for `displayName` (**SEE NOTE 2**)
+2. Give the faction a name with an entry for the `displayName` string property. (**SEE NOTE 2**)
 ```cpp
 class myFaction_faction
 {
