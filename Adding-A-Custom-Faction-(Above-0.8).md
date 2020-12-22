@@ -75,7 +75,7 @@ class myFaction_faction
 64
 ```
 
-3. In the `#define FACTION_STRINGS` list add the `displayName` property of your faction anywhere in the list ABOVE DLC & VANILLA FACTIONS (**SEE NOTE 4**).
+3. In the `#define FACTION_STRINGS` list add the `displayName` property of your faction anywhere in the list ABOVE DLC & VANILLA FACTIONS (**SEE NOTE 4**). This **NEEDS TO BE THE SAME AS THE CLASS PROPERTY STRING YOU MADE IN THE FIRST SECTION STEP 2**
 
 **BEFORE:**
 ```cpp
