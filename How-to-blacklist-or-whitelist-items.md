@@ -33,6 +33,6 @@ The blacklist is always active and will always exclude any classes put into it. 
 ## How To Whitelist 
 Whitelisting is slightly more complicated. There are several categories that are fairly self explanatory: launchers, primaries, handguns, backpacks, vests, uniforms, headgear, items, and explosives (includes grenades). 
 
-There are associated properties for each of these in the same file as listed above. Just like with the blacklist, put the class your want inside of the corresponding category. 
+There are associated properties for each of these in the same file as listed above. Just like with the blacklist, put the class you want inside of the corresponding category. 
 
 Then, use the mission parameter `Loot Whitelist Mode` under `Area Settings` to change the mode of how these lists should be interpreted. I recommend that you have at least one class in every category if you choose to use the "only whitelisted items" mode.
