@@ -14,8 +14,10 @@ You can review the relevant files above for their exact execution position withi
 
 ## Usage
 To use the events, simply add a scripted eventhandler with Bohemia's function `BIS_fnc_addScriptedEventHandler`. Don't forget to also remove the event if it is no longer relevant as it will continue to be called.
+
 Example:
 `[missionNamespace,"BLWK_onWaveStart",{hint "a wave has started"}] BIS_fnc_addScriptedEventHandler;` 
+
 This will inform players every time a wave starts
 
 ## Documentation
