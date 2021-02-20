@@ -18,7 +18,7 @@ To use the events, simply add a scripted eventhandler with Bohemia's function `B
 Example:
 `[missionNamespace,"BLWK_onWaveStart",{hint "a wave has started"}] BIS_fnc_addScriptedEventHandler;` 
 
-This will inform players every time a wave starts
+This will inform players every time a wave starts.
 
 ## Documentation
 https://community.bistudio.com/wiki/Arma_3:_Event_Handlers/ScriptedEventHandlers
