@@ -13,7 +13,7 @@ The event names are:
 You can review the relevant files above for their exact execution position within the file, but in general, they are the **_last_** item called.
 
 ## Usage
-To use the events, simply add a scripted eventhandler with Bohemia's function `BIS_fnc_addScriptedEventHandler`. Don't forget to also remove the event if it is no longer relevant as it will continue to be called.
+To use the events, simply add a scripted eventhandler with Bohemia's function `BIS_fnc_addScriptedEventHandler`. Don't forget to also remove the event with `BIS_fnc_removeScriptedEventHandler` if it is no longer relevant as it will continue to be called.
 
 Example:
 `[missionNamespace,"BLWK_onWaveStart",{hint "a wave has started"}] BIS_fnc_addScriptedEventHandler;` 
