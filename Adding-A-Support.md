@@ -109,7 +109,7 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 1. Open `Functions\Supports\fn_callingForSupportMaster.sqf`.
 2. Add in an `if () exitWith {};` statement for your support class. Include the `#define` of `CHECK_SUPPORT_CLASS` along with your class name you made above in the condition. Place the code you want to execute when a player calls for the support inside this.
 ```sqf
-if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
+if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS)) exitWith {
    // my support stuff happens here
 };
 ```
