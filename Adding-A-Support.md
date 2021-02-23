@@ -101,7 +101,7 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
    text = MY_SUPPORT_TEXT;
    expression = CALL_SUPPORT_MASTER(MY_SUPPORT_CLASS);
    icon = CALL_ICON;
-   patch = "MyPatch";
+   patch = "3denEnhanced"; // now it will only work if 3denEnhanced is loaded
 };
 ```
 
