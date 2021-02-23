@@ -22,7 +22,6 @@ Here we are going to come up with a classname and the text (that shows up in the
 2. Find a spot to define your stuff in the file; you can just go to the bottom if you don't care about being neat.
 3. Come up with a shorthand means of referring to your support. Here, I will just use `MY_SUPPORT`. (**SEE NOTE 1**) You will want two #defines for the text and the class such as below. 
 ```cpp
-   // CAS Gun Run
    #define MY_SUPPORT_CLASS 
    #define MY_SUPPORT_TEXT 
 ```
