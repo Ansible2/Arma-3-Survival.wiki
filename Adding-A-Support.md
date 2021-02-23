@@ -27,7 +27,6 @@ Here we are going to come up with a classname and the text (that shows up in the
 ```
 4. Now add the actual text to these entries. Remember, the TEXT is what will show up in the shop. DO NOT put quotations around the class name as this is not a string. 
 ```cpp
-   // CAS Gun Run
    #define MY_SUPPORT_CLASS mySupport_commMenu
    #define MY_SUPPORT_TEXT "My - Support"
 ```
