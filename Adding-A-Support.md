@@ -114,8 +114,15 @@ if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
    // my support stuff happens here
 };
 ```
-3. A couple notes about some useful #defines in the file:
-3a. `ADD_SUPPORT_BACK` - This will automatically add the called support back into the player's support menu inventory. Supports are ALWAYS removed when called. If say another condition is not met for the support, you can use this to stop players losing it. Here's an example:
+3. The parameters for the file are:
+```
+0: _caller <OBJECT> - The player calling for support
+1: _targetPosition <ARRAY> - The position at which the call it being made
+2: _supportClass <STRING> - The class as defined in the CfgCommunicationMenu
+```
+
+4. A couple notes about some useful #defines in the file:
+4a. `ADD_SUPPORT_BACK` - This will automatically add the called support back into the player's support menu inventory. Supports are ALWAYS removed when called. If say another condition is not met for the support, you can use this to stop players losing it. Here's an example:
 ```sqf
 if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
    if (thisBoolIsTrue) then {
@@ -127,7 +134,20 @@ if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
    };
 };
 ```
+4b. `CHECK_POSITION` - The check position defines ensures that the player passed a valid position for the support. E.g. if they are calling in something that you want the position for, this will make sure that they aren't looking up at the sky when they call it in, therefore giving you an incorrect position. This will automatically exit the scope it's in and use `ADD_SUPPORT_BACK`. It also informs the player that they need a valid position for the support.
+```sqf
+if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
+   CHECK_POSITION // will exitWith and not continue down if position is invalid
 
+   if (thisBoolIsTrue) then {
+      // proceed with my support
+   } else {
+      // do not proceed with my support
+      ADD_SUPPORT_BACK // this never needs a ";"      
+      hint "The bool wasn't true so no damage done, here's your support back";
+   };
+};
+```
 
 ## NOTES:
 1. You are of course free to ignore my naming scheme and come up with something else. These defines are for convince sake.
