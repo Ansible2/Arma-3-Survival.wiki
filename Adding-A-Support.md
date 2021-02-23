@@ -1,4 +1,4 @@
-This will show how to add in a callable support to the shop.
+This will show how to configure a callable support with the shop. It is not a terribly complicated process and just requires a few minor additions to a few files.
 
 ## Files To Edit:
 * `Headers\descriptionEXT\supports.hpp`
@@ -13,9 +13,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 * `Functions\Supports\fn_callingForSupportMaster.sqf`
 
 https://github.com/Ansible2/Arma-3-Survival/blob/Release/Functions/Supports/fn_callingForSupportMaster.sqf
-* `Headers\descriptionEXT\functions.hpp` (optional)
 
-https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/functions.hpp
 
 ## Define Support Class & Text (optional)
 Here we are going to come up with a classname and the text (that shows up in the shop) for the support item.
@@ -53,7 +51,7 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 };
 ```
 
-3b. Add `category` which determines what section in the shop that the item will be under. This will be a string entry. (**SEE NOTE 2**)
+3b. Add `category` which determines what section in the shop that the item will be under. This will be a STRING entry. (**SEE NOTE 2**)
 ```cpp
 class MY_SUPPORT_CLASS : basicSupport_baseClass
 {
@@ -62,10 +60,62 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 };
 ```
 
-3c. Add the `text` property which will be what the item's name is in the shop. If you create a #defines for the TEXT in the step above, use it here.
+3c. Add the `text` property which will be what the item's name is in the shop. This will be a STRING. If you create a #defines for the TEXT in the step above, use it here.
+```cpp
+class MY_SUPPORT_CLASS : basicSupport_baseClass
+{
+   price = 1;
+   category = OTHER_CATEGORY;
+   text = MY_SUPPORT_TEXT;
+};
+```
 
+3d. Add in the `expression` property. All expression properties should be the `#define` `CALL_SUPPORT_MASTER` followed by the class name of the class.
+```cpp
+class MY_SUPPORT_CLASS : basicSupport_baseClass
+{
+   price = 1;
+   category = OTHER_CATEGORY;
+   text = MY_SUPPORT_TEXT;
+   expression = CALL_SUPPORT_MASTER(MY_SUPPORT_CLASS);
+};
+```
 
+3e. (optional) Lastly, you can add an property for the for the image icon that will show up in the player's support menu after purchasing. You can find several included image paths defined at the top of the current file.
+```cpp
+class MY_SUPPORT_CLASS : basicSupport_baseClass
+{
+   price = 1;
+   category = OTHER_CATEGORY;
+   text = MY_SUPPORT_TEXT;
+   expression = CALL_SUPPORT_MASTER(MY_SUPPORT_CLASS);
+   icon = CALL_ICON;
+};
+```
 
+4. (optional) There is one more config property that you may find useful to your class. If you want to only allow certain supports when a mod is loaded, use the `patch` property. This string is to be a class that will show up in the `CfgPatches` config when the mod is loaded. Leaving it as an empty string (or not defining the property) assumes that the support should always be available and is vanilla compatible.
+```cpp
+class MY_SUPPORT_CLASS : basicSupport_baseClass
+{
+   price = 1;
+   category = OTHER_CATEGORY;
+   text = MY_SUPPORT_TEXT;
+   expression = CALL_SUPPORT_MASTER(MY_SUPPORT_CLASS);
+   icon = CALL_ICON;
+   patch = "MyPatch";
+};
+```
+
+## Making Your Support Do Something When Called:
+1. Open `Functions\Supports\fn_callingForSupportMaster.sqf`.
+2. Add in an `if () exitWith {};` statement for your support class. Include the `#define` of `CHECK_SUPPORT_CLASS` along with your class name you made above in the condition. Place the code you want to execute when a player calls for the support inside this.
+```sqf
+if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
+   // my support stuff happens here
+};
+```
+3. A couple notes about some useful #defines in the file:
+3a. `ADD_SUPPORT_BACK`
 
 
 
