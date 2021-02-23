@@ -2,14 +2,19 @@ This will show how to add in a callable support to the shop.
 
 ## Files To Edit:
 * `Headers\descriptionEXT\supports.hpp`
+
 https://github.com/Ansible2/Arma-3-Survival/blob/master/Headers/descriptionEXT/supports.hpp
 * `Headers\descriptionEXT\GUI\shopGUICommonDefines.hpp`(optional)
+
 https://github.com/Ansible2/Arma-3-Survival/blob/master/Headers/descriptionEXT/shopGUICommonDefines.hpp
 * `Headers\descriptionEXT\supportDefines.hpp` (optional)
+
 https://github.com/Ansible2/Arma-3-Survival/blob/master/Headers/descriptionEXT/supportDefines.hpp
 * `Functions\Supports\fn_callingForSupportMaster.sqf`
+
 https://github.com/Ansible2/Arma-3-Survival/blob/master/Functions/Supports/fn_callingForSupportMaster.sqf
 * `Headers\descriptionEXT\functions.hpp` (optional)
+
 https://github.com/Ansible2/Arma-3-Survival/blob/master/Headers/descriptionEXT/functions.hpp
 
 ## Define Support Class & Text (optional)
