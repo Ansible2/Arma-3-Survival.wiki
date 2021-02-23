@@ -115,8 +115,18 @@ if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
 };
 ```
 3. A couple notes about some useful #defines in the file:
-3a. `ADD_SUPPORT_BACK`
-
+3a. `ADD_SUPPORT_BACK` - This will automatically add the called support back into the player's support menu inventory. Supports are ALWAYS removed when called. If say another condition is not met for the support, you can use this to stop players losing it. Here's an example:
+```sqf
+if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS )) exitWith {
+   if (thisBoolIsTrue) then {
+      // proceed with my support
+   } else {
+      // do not proceed with my support
+      ADD_SUPPORT_BACK // this never needs a ";"      
+      hint "The bool wasn't true so no damage done, here's your support back";
+   };
+};
+```
 
 
 ## NOTES:
