@@ -43,6 +43,7 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 };
 ```
 3. Now we will add in the required properties to the class:
+
 3a. Add `price` which is how much it will cost in the shop.
 ```cpp
 class MY_SUPPORT_CLASS : basicSupport_baseClass
