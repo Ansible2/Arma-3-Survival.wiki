@@ -17,7 +17,7 @@ To use the events, simply add a scripted eventhandler with Bohemia's function `B
 
 Examples:
 
-`myEventId = [missionNamespace,"BLWK_onWaveStart",{hint "a wave has started"}] BIS_fnc_addScriptedEventHandler;` 
+`myEventId = [missionNamespace,"BLWK_onWaveStart",{hint "a wave has started"}] call BIS_fnc_addScriptedEventHandler;` 
 `[missionNamespace,"BLWK_onWaveStart",myEventId] call BIS_fnc_removeScriptedEventHandler;`
 
 ## Documentation
