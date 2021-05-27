@@ -55,6 +55,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 **Example(s):**
 > `category = OTHER_CATEGORY;`
+
 > `category = "My Category";`
 
 
@@ -67,6 +68,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 **Example(s):**
 > `detectCollision = false;`
+
 > `detectCollision = 1;`
 
 
@@ -89,6 +91,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 **Example(s):**
 > `hasAI = false;`
+
 > `hasAI = 1;`
 
 
@@ -101,6 +104,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 **Example(s):**
 > `invincible = 0;`
+
 > `invincible = true;`
 
 
