@@ -202,7 +202,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 > OBJECT: `_object` - The purchased object
 
 **Example(s):**
-> `onPurchasedPostNewtork= "hint str _object";`
+> `onPurchasedPostNewtork = "hint str _object";`
 
 
 
@@ -216,8 +216,8 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 > OBJECT: `_object` - The purchased object
 
 **Example(s):**
-> `onPurchasedPostNewtork= "hint str _object; true";` Item can be sold
-> `onPurchasedPostNewtork= "hint str _object; false";` Item can't be sold
+> `onPurchasedPostNewtork = "hint str _object; true";` Item can be sold
+> `onPurchasedPostNewtork = "hint str _object; false";` Item can't be sold
 
 
 
