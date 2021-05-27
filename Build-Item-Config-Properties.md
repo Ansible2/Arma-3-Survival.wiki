@@ -153,6 +153,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 **Parameters:**
 > STRING: `_this select 0` - The class of the object to be purchased
+
 > ARRAY: `_this select 1` - An array of these various config properties related to the item:
 ```
 0: PRICE <NUMBER>
