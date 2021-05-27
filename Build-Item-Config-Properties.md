@@ -176,9 +176,11 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 **Example(s):**
 > `onPurchasedPrefix = "hint (_this select 0)";` Shows class name.
 
-> `onPurchasedPrefix = "_doExit = true; _refund = true; hint 'You can't buy this, but here's your money'";` Exits purchase and refunds. Also shows a message to the player.
+> `onPurchasedPrefix = "_doExit = true; _refund = true; hint 'You can't buy this, but here's your money'";` 
+Exits purchase and refunds. Also shows a message to the player.
 
-> `onPurchasedPrefix = "params ['','_propertiesArray']; hint (_propertiesArray select 8)";` Hints the displayname of the item.
+> `onPurchasedPrefix = "params ['','_propertiesArray']; hint (_propertiesArray select 8)";` 
+Hints the displayname of the item.
 
 
 
