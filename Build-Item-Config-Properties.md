@@ -225,9 +225,13 @@ Hints the displayname of the item.
 > OBJECT: `_object` - The purchased object
 
 **Example(s):**
-> `onPurchasedPostNewtork = "hint str _object; true";` Item can be sold
+> `onPurchasedPostNewtork = "hint str _object; true";` 
 
-> `onPurchasedPostNewtork = "hint str _object; false";` Item can't be sold
+Item can be sold
+
+> `onPurchasedPostNewtork = "hint str _object; false";` 
+
+Item can't be sold
 
 
 
