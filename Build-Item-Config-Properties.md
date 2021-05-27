@@ -222,6 +222,32 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 
 
+
+## `rotation`
+**Type(s):** `NUMBER`
+
+**Description:**
+> The rotation of the item when it is purchased from the shop. 
+
+**Example(s):**
+> `rotation = 90;`
+
+
+
+
+## `tooltip`
+**Type(s):** `STRING`
+
+**Description:**
+> A custom tooltip of the object in the shop.
+
+**Example(s):**
+> `tooltip = "This object is special";`
+
+
+
+
+
 ## NOTES:
 1. `NUMER or BOOL` means the property can accept either `0` or `false` or `1` or `true`
 2. Currently as of version `0.9.0` the build events are _always_ compiled each time they are called. So keep the code within the actual string short and if a larger function is needed, place it into either a `CfgFunctions` entry or global variable for example.
