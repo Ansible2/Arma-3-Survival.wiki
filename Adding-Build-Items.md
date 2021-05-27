@@ -30,7 +30,7 @@ class Land_CncWall4_F
 
 
 
-4. Now we're at the point where we need to give the item some properties. If you go back to the `Main Build Items.hpp`, you'll notice at the top of the file that there are a few "generic" base classes such as `BLWK_genericLampBase` or `BLWK_genericTurretBase` that you can inherit from. It's best to inherit from one of the bases, for the wall, I will use the `BLWK_genericBuildItemBase`. Tweak your config properties according to this wiki page.
+4. Now we're at the point where we need to give the item some properties. If you go back to the `Main Build Items.hpp`, you'll notice at the top of the file that there are a few "generic" base classes such as `BLWK_genericLampBase` or `BLWK_genericTurretBase` that you can inherit from. It's best to inherit from one of the bases, for the wall, I will use the `BLWK_genericBuildItemBase`. Tweak your config properties according to this [wiki page](https://github.com/Ansible2/Arma-3-Survival/wiki/Build-Item-Config-Properties).
 ```cpp
 class Land_CncWall4_F : BLWK_genericBuildItemBase
 {   
