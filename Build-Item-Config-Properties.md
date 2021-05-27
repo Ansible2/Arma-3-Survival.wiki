@@ -137,7 +137,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 > This is uncompiled code that fires locally each time the player places down an item of that type. 
 
 **Parameters:**
-> OBJECT: `_object` - The picked up object
+> OBJECT: `_object` - The placed object
 > BOOL: `_wasSnapped` - Was the object snapped to the surface
 
 **Example(s):**
@@ -149,33 +149,75 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 **Type(s):** `STRING`
 
 **Description:**
-> This is uncompiled code that fires locally each time the player purchases an object of this type.  Specifically this prefix function fires before
+> This is uncompiled code that fires locally each time the player purchases an object of this type.  Specifically this prefix function fires before before the item is created and is capable of initiating an abort of the purchase.
 
 **Parameters:**
-> OBJECT: `_object` - The picked up object
-> BOOL: `_wasSnapped` - Was the object snapped to the surface
+> STRING: `_this select 0` - The class of the object to be purchased
+> ARRAY: `_this select 1` - An array of these various config properties related to the item:
+```
+0: PRICE <NUMBER>
+1: CATEGORY <STRING>
+2: ROTATION <NUMBER> - 
+3: ATTACHMENT_COORDS <ARRAY>
+4: HAS_AI <BOOL> 
+5: INDESTRUCTABLE <BOOL>
+6: KEEP_INVENTORY <BOOL>
+7: DETECT_COLLISION <BOOL>
+8: DISPLAY_NAME <STRING>
+```
+> BOOL: `_doExit` - Set to true to exit the purchase function
+> BOOL: `_refund` - Set to true to get a refund if exiting the purchase function
 
 **Example(s):**
-> `onPurchasedPrefix = "hint str [_object,_wasSnapped]";`
+> `onPurchasedPrefix = "hint (_this select 0)";` Shows class name.
+
+> `onPurchasedPrefix = "_doExit = true; _refund = true; hint 'You can't buy this, but here's your money'";` Exits purchase and refunds. Also shows a message to the player.
+
+> `onPurchasedPrefix = "params ['','_propertiesArray']; hint (_propertiesArray select 8)";` Hints the displayname of the item.
 
 
 
 
-
-
-## ``
-**Type(s):** ``
+## `onPurchasedPostfix`
+**Type(s):** `STRING`
 
 **Description:**
-> 
+> This is uncompiled code that fires locally each time the player purchases an item. Specifically it fires after the item is created, all the relevant properties have been loaded from the config, and the actions have been added to the local player.
 
 **Parameters:**
-> OBJECT: `_object` - The picked up object
+> OBJECT: `_object` - The purchased object
 
 **Example(s):**
-> `onPickedUp = "hint str _object";`
+> `onPurchasedPostfix = "hint str _object";`
 
 
+
+## `onPurchasedPostNewtork`
+**Type(s):** `STRING`
+
+**Description:**
+> This is uncompiled code that fires locally each time the player purchases an item. Specifically it fires locally after the item's actions are synced across the network. This is ~10 seconds after the item is first placed down by the player who purchased it. (this is because of issues with transferring ownership of items too soo if someone tries to manipulate the object)
+
+**Parameters:**
+> OBJECT: `_object` - The purchased object
+
+**Example(s):**
+> `onPurchasedPostNewtork= "hint str _object";`
+
+
+
+## `onSold`
+**Type(s):** `STRING`
+
+**Description:**
+> This is uncompiled code that fires locally each time the player purchases an item. Specifically it fires locally before an item is sold (with the action when it is outside the shop).  This code **MUST** return a BOOL. That bool determines whether or not the item can be sold.
+
+**Parameters:**
+> OBJECT: `_object` - The purchased object
+
+**Example(s):**
+> `onPurchasedPostNewtork= "hint str _object; true";` Item can be sold
+> `onPurchasedPostNewtork= "hint str _object; false";` Item can't be sold
 
 
 
