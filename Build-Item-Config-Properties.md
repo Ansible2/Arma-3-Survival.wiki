@@ -228,6 +228,18 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 
 
+## `price`
+**Type(s):** `NUMBER`
+
+**Description:**
+> The amount of points the item costs in the shop
+
+**Example(s):**
+> `price = 100;`
+
+
+
+
 ## `rotation`
 **Type(s):** `NUMBER`
 
