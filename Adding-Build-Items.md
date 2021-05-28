@@ -1,10 +1,10 @@
 This will be a walkthrough of adding a single wall item to the shop. A tall concrete wall of the class `Land_CncWall4_F`.
 
 ## Relevant Files:
-https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/Build%20Items/Main%20Build%20Items.hpp
+https://github.com/Ansible2/Arma-3-Survival/blob/a9d7894c47a7a572986a009e614cb9b12d6a7ce6/Headers/descriptionEXT/Build%20Items/Main%20Build%20Items.hpp
 * `Headers\descriptionEXT\Build Items\Main Build Items.hpp`
 
-https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/GUI/shopGUICommonDefines.hpp
+https://github.com/Ansible2/Arma-3-Survival/blob/a9d7894c47a7a572986a009e614cb9b12d6a7ce6/Headers/descriptionEXT/GUI/shopGUICommonDefines.hpp
 * `Headers\descriptionEXT\GUI\shopGUICommonDefines.hpp`
 
 ## Configure Your Item(s):
