@@ -233,6 +233,21 @@ lootWhitelist_uniforms[] = {
 
 
 
+## `patches`
+**Type(s):** `ARRAY`
+
+**Description:**
+> If one or more of these classes classes is not present in `CfgPatches`, the custom list will not be used and all items will be allowed. Used to make sure the custom list has everything present for it to be effective.
+
+**Example(s):**
+Check if SOG PF is loaded:
+```cpp
+patches[] = {
+	"vn_data_f"
+};
+```
+
+
 
 
 
