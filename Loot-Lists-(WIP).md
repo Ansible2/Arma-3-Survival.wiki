@@ -140,7 +140,7 @@ class myLootListClass
     };
 };
 ```
-5. Edit the list to your liking. For a breakdown of each properties' function look here.
+5. Edit the list to your liking. For a breakdown of each properties' function look [here](https://github.com/Ansible2/Arma-3-Survival/wiki/Loot-List-Config-Properties).
 6. Now navigate to the `Define Loot Lists.hpp` in the same folder as the rest of your work.
 ```cpp
 #define LOOT_LIST_VALUES \
