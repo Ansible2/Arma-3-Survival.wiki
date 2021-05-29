@@ -255,6 +255,9 @@ patches[] = {
 
 # NOTES
 1.**WARNING:** This code will be checked against ***every*** class within the config for these items. This can significantly increase the amount of time it takes to prepare loot classes before you are teleported to the play area.
+
 2. **Condition properties are by default set to `true`**. Ensure you set the conditions to be `"false"` if you only want specifically whitelisted items to spawn.
+
 3. All loot list array properties' strings are automatically set to lowercase with `toLowerANSI` before comparisons begin.
+
 4. Whitelist arrays will supplement any classes added via the condition properties.
