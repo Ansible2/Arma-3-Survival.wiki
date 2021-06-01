@@ -105,7 +105,7 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 };
 ```
 
-5. As of `0.9.0`, if you are adding an artillery support, ensure that you add the `ammoType` property. This is simply the ammo's classname. Here's and example from SOG PF:
+5. As of `0.9.0`, if you are adding an artillery support, ensure that you add the `ammoType` property. This is simply the ammo's classname from the config `CfgAmmo`. Here's and example from SOG PF:
 ```cpp
 // 105 arty
 class ARTILLERY_STRIKE_105MM_AB_CLASS : ARTILLERY_STRIKE_155MM_HE_CLASS
