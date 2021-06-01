@@ -25,6 +25,7 @@
 
 **Parameters:**
 > STRING: `_this select 0` - The class of the item currently being checked
+
 > CONFIG: `_this select 1` - The config in which the class belongs (e.g. `configFile >> "CfgVehicles"`)
 
 **Example(s):**
@@ -45,6 +46,7 @@ SOG Prairie Fire condition
 
 **Parameters:**
 > STRING: `_this select 0` - The class of the item currently being checked
+
 > CONFIG: `_this select 1` - The config in which the class belongs (e.g. `configFile >> "CfgMagazines"`)
 
 **Example(s):**
@@ -64,6 +66,7 @@ SOG Prairie Fire condition
 
 **Parameters:**
 > STRING: `_this select 0` - The class of the item currently being checked
+
 > CONFIG: `_this select 1` - The config in which the class belongs (e.g. `configFile >> "CfgWeapons"`)
 
 **Example(s):**
