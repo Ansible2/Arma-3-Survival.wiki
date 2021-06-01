@@ -241,7 +241,7 @@ lootWhitelist_uniforms[] = {
 **Type(s):** `ARRAY`
 
 **Description:**
-> If one or more of these classes classes is not present in `CfgPatches`, the custom list will not be used and all items will be allowed. Used to make sure the custom list has everything present for it to be effective.
+> If one or more of these classes is not present in `CfgPatches`, the custom list will not be used and all items will be allowed. Used to make sure the custom list has everything present for it to be effective.
 
 **Example(s):**
 
