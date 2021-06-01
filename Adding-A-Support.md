@@ -105,6 +105,19 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 };
 ```
 
+5. As of `0.9.0`, if you are adding an artillery support, ensure that you add the `ammoType` property. This is simply the ammo's classname. Here's and example from SOG PF:
+```cpp
+// 105 arty
+class ARTILLERY_STRIKE_105MM_AB_CLASS : ARTILLERY_STRIKE_155MM_HE_CLASS
+{
+	price = 900;
+	text = ARTILLERY_STRIKE_105MM_AB_TEXT;
+	expression = CALL_SUPPORT_MASTER(ARTILLERY_STRIKE_105MM_AB_CLASS);
+	ammoType = "vn_shell_105mm_m1_ab_ammo";
+	patch = "data_f_vietnam";
+};
+```
+
 ## Making Your Support Do Something When Called:
 1. Open `Functions\Supports\fn_callingForSupportMaster.sqf`.
 2. Add in an `if () exitWith {};` statement for your support class. Include the `#define` of `CHECK_SUPPORT_CLASS` along with your class name you made above in the condition. Place the code you want to execute when a player calls for the support inside this.
