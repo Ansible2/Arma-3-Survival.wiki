@@ -60,7 +60,7 @@ SOG Prairie Fire condition
 **Type(s):** `STRING`
 
 **Description:**
-> This is uncompiled code that must return a `BOOL`. Essentially acts an easier/dynamic filter method. Specifically this will run against launchers, items, primary weapons, and handguns. **SEE NOTE 1**
+> This is uncompiled code that must return a `BOOL`. Essentially acts as an easier/dynamic filter method. Specifically this will run against launchers, items, primary weapons, and handguns. **SEE NOTE 1**
 
 **Parameters:**
 > STRING: `_this select 0` - The class of the item currently being checked
