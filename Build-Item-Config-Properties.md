@@ -142,6 +142,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 
 **Parameters:**
 > OBJECT: `_object` - The placed object
+
 > BOOL: `_wasSnapped` - Was the object snapped to the surface
 
 **Example(s):**
@@ -162,7 +163,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 ```
 0: PRICE <NUMBER>
 1: CATEGORY <STRING>
-2: ROTATION <NUMBER> - 
+2: ROTATION <NUMBER>
 3: ATTACHMENT_COORDS <ARRAY>
 4: HAS_AI <BOOL> 
 5: INDESTRUCTABLE <BOOL>
@@ -171,6 +172,7 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 8: DISPLAY_NAME <STRING>
 ```
 > BOOL: `_doExit` - Set to true to exit the purchase function
+
 > BOOL: `_refund` - Set to true to get a refund if exiting the purchase function
 
 **Example(s):**
