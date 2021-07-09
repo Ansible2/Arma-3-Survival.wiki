@@ -209,7 +209,7 @@ Hints the displayname of the item.
 **Type(s):** `STRING`
 
 **Description:**
-> This is uncompiled code that fires locally each time the player purchases an item. Specifically it fires locally after the item's actions are synced across the network. This is ~10 seconds after the item is first placed down by the player who purchased it. (this is because of issues with transferring ownership of items too soo if someone tries to manipulate the object)
+> This is uncompiled code that fires locally each time the player purchases an item. Specifically it fires locally after the item's actions are synced across the network. This is ~10 seconds after the item is first placed down by the player who purchased it. (this is because of issues with transferring ownership of items too soomn if someone tries to manipulate the object)
 
 **Parameters:**
 > OBJECT: `_object` - The purchased object
@@ -223,7 +223,7 @@ Hints the displayname of the item.
 **Type(s):** `STRING`
 
 **Description:**
-> This is uncompiled code that fires locally each time the player purchases an item. Specifically it fires locally before an item is sold (with the action when it is outside the shop).  This code **MUST** return a BOOL. That bool determines whether or not the item can be sold.
+> This is uncompiled code that fires locally before an item is sold (with the action when it is outside the shop). This code **MUST** return a BOOL. That bool determines whether or not the item can be sold.
 
 **Parameters:**
 > OBJECT: `_object` - The purchased object
