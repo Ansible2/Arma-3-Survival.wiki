@@ -176,7 +176,9 @@ https://github.com/Ansible2/Arma-3-Survival/blob/Release/Headers/descriptionEXT/
 > BOOL: `_refund` - Set to true to get a refund if exiting the purchase function
 
 **Example(s):**
-> `onPurchasedPrefix = "hint (_this select 0)";` Shows class name.
+> `onPurchasedPrefix = "hint (_this select 0)";` 
+
+Shows class name.
 
 > `onPurchasedPrefix = "_doExit = true; _refund = true; hint 'You can't buy this, but here's your money'";` 
 
