@@ -2,7 +2,7 @@ This will apply to any version above 0.8 (for now). It is not a difficult task, 
 
 ## Files To Edit:
 * `Headers\descriptionEXT\Faction Headers\Faction Master.hpp`
-* `Headers\descriptionEXT\Faction Headers\Define Factions.hpp`
+* `Headers\descriptionEXT\Faction Headers\Define Factions.hpp` (BELOW 0.9.1)
 
 ## Create A Table File:
 In this hypothetical, the faction I am adding will be called `MyFaction`.
