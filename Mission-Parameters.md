@@ -7,7 +7,7 @@ To Open in the briefing, Click on the `Configure Parameters` Button at the botto
 
 <img src="https://drive.google.com/uc?export=view&id=1yEnaFoP3HGwRikxU1HySlJT-HbCdcgc-" alt="drawing" width="900"/>
 
-Most of the controls are self explanatory and have tooltips for use. The only important button to note is the `Commit Staged Changes` button at the top. Just remember to use it to actually broadcast your changes. Some parameters can be adjusted mid-mission, while some can't. (**SEE NOTE 2**)
+Most of the controls are self explanatory and have tooltips for use. The only important button to note is the `Commit Staged Changes` button at the top. Just remember to use it to actually broadcast your changes before closing the briefing map. Some parameters can be adjusted mid-mission, while some can't. (**SEE NOTE 2**)
 
 
 
