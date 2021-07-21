@@ -57,7 +57,7 @@ class myFaction_faction
 };
 ```
 
-## Adding your faction to the selection list:
+## Adding your faction to the selection list: (ONLY APPLIES BELOW 0.9.1)
 1. Navigate to `Headers\descriptionEXT\Faction Headers\Define Factions.hpp`
 2. In the `#define FACTION_COUNT` list add a new iteration of the highest number by one:
 
