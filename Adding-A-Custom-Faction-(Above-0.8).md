@@ -174,7 +174,7 @@ class myFaction_faction
    };
 };
 ```
-5. Next we have the `transportHelicopters[]` property. _WARNING:_ Transport helicopters are what are used for the door gunner support. Your FIRST ENTRY in the array will the the one selected for this support. ``Make sure there is at least one turret on the left-hand side of the aircraft or it will greatly diminish the utility of the support.`` If no turrets are present on this vehicle, a default fall through vehicle will be used instead. (**SEE NOTE 5**)
+5. Next we have the `transportHelicopters[]` property. _WARNING:_ Transport helicopters are what are used for the door gunner support. Your FIRST ENTRY in the array will the the one selected for this support. ~~Make sure there is at least one turret on the left-hand side of the aircraft or it will greatly diminish the utility of the support.~~ If no turrets are present on this vehicle, a default fall through vehicle will be used instead. (**SEE NOTE 5**)
 ```cpp
 class myFaction_faction
 {
