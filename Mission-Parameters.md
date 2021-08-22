@@ -14,5 +14,5 @@ Most of the controls are self explanatory and have tooltips for use. The only im
 
 
 ## Notes:
-1. Only admins or hosts can open the panel. It is worth noting that this panel is not currently updated remotely (e.g. if 2 admins have the panel open simultaneously and one commits changes, the other admin's panel will NOT show those changes until they reopen the category or the entire menu).
+1. Only admins or hosts can commit changes. It is worth noting that this panel is NOT currently updated remotely (e.g. if 2 admins have the panel open simultaneously and one commits changes, the other admin's panel will NOT show those changes until they refresh (reopen) a category or the entire menu).
 2. Hover the mouse cursor over the "title" of the parameter to get some info about it. One of these is whether or not the parameter "Requires [a] Restart" of the mission.
