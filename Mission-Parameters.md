@@ -3,7 +3,7 @@ As of `0.9.1` Mission Parameters are now configured in the Briefing map via the 
 <img src="https://drive.google.com/uc?export=view&id=1KUgmSMA0V-gl-ATvI2vDWDWmVuwgS0OA" alt="drawing" width="900"/> 
 
 
-To Open in the briefing, Click on the `Configure Parameters` Button at the bottom of the screen. (**SEE NOTE 1**)
+To open it in the briefing, click on the `Configure Parameters` button at the bottom of the screen. (**SEE NOTE 1**)
 
 <img src="https://drive.google.com/uc?export=view&id=1yEnaFoP3HGwRikxU1HySlJT-HbCdcgc-" alt="drawing" width="900"/>
 
