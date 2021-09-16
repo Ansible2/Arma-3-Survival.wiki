@@ -164,5 +164,5 @@ if (CHECK_SUPPORT_CLASS(MY_SUPPORT_CLASS)) exitWith {
 ```
 
 ## NOTES:
-1. You are of course free to ignore my naming scheme and come up with something else. These defines are for convince sake.
+1. You are of course free to ignore my naming scheme and come up with something else. These defines are for convenience sake.
 2. Shop categories are taken straight from the config. What this means is that you can put any string into the `category` section and it will be added to the shop. To create a new `#define` category or to see the already defined ones, go to `Headers\descriptionEXT\GUI\shopGUICommonDefines.hpp`.
