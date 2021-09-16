@@ -73,4 +73,4 @@ class Land_CncWall4_F : BLWK_genericBuildItemBase
 
 
 ## NOTES:
-1. While not necessary, the act of placing items in separate `.hpp` helps files helps declutter the main file. That being said, if you are adding items from the _**vanilla**_ game, you can add them to the `Main Build Items.hpp`.
+1. While not necessary, the act of placing items in separate `.hpp` files helps declutter the main file. That being said, if you are adding items from the _**vanilla**_ game, you can add them to the `Main Build Items.hpp`.
