@@ -20,7 +20,7 @@ Here we are going to come up with a classname and the text (that shows up in the
 
 1. Open `Headers\descriptionEXT\supportDefines.hpp`
 2. Find a spot to define your stuff in the file; you can just go to the bottom if you don't care about being neat.
-3. Come up with a shorthand means of referring to your support. Here, I will just use `MY_SUPPORT`. (**SEE NOTE 1**) You will want two #defines for the text and the class such as below. 
+3. Come up with a shorthand means of referring to your support. Here, I will just use `MY_SUPPORT`. (**SEE NOTE 1**) You will want two `#define`s for the text and the class such as below. 
 ```cpp
    #define MY_SUPPORT_CLASS 
    #define MY_SUPPORT_TEXT 
@@ -59,7 +59,7 @@ class MY_SUPPORT_CLASS : basicSupport_baseClass
 };
 ```
 
-3c. Add the `text` property which will be what the item's name is in the shop. This will be a STRING. If you create a #defines for the TEXT in the step above, use it here.
+3c. Add the `text` property which will be what the item's name is in the shop. This will be a STRING. If you created a `#define` for the TEXT in the step above, use it here.
 ```cpp
 class MY_SUPPORT_CLASS : basicSupport_baseClass
 {
