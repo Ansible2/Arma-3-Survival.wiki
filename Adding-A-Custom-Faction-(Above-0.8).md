@@ -45,7 +45,7 @@ class myFaction_faction
    displayName = "myMod - My Faction";
 };
 ```
-3. Add infantry to your table by creating an array property `infantry[]` in the class as can be seen below. You can then add the unit classnames (as strings) to the `infantry[]` property. I added two units as infantry, `"I_Soldier_A_F"` and `"I_Soldier_AAR_F"` (**SEE NOTE 3**)
+3. Add infantry definitions to your table by creating an array property `infantry[]` in the class as can be seen below. I added two units, `"I_Soldier_A_F"` and `"I_Soldier_AAR_F"` (**SEE NOTE 3**)
 ```cpp
 class myFaction_faction
 {
@@ -93,7 +93,11 @@ class myFaction_faction
 5. Now your faction should be implemented and can be selected in the mission parameter menu.
 
 ## Adding vehicles your faction (OPTIONAL):
-Vehicles are where things need a bit of detail. Some features require certain stipulations or considerations be made when adding vehicles due to the many supports offered. I have done my best behind the scenes to make sure there are fall through cases for if a vehicle isn't there or not the right type is used, but, there are still cracks. When I use _WARNING:_ it means you should almost certainly follow what it says or it will cause errors or a fall through. _CAUTION:_ means that you should consider the guideline carefully and decide on what you want.
+Vehicles are where things need a bit of detail. 
+
+Some features require certain stipulations or considerations be made when adding vehicles due to the many supports offered. I have done my best behind the scenes to make sure there are fall through cases if a vehicle class can't be found or the it does not meet the requirements needed to perform an action. However, there are still cracks. 
+
+When I use _WARNING:_ it means you should almost certainly follow what it says or it will cause errors or a fall through. _CAUTION:_ means that you should consider the guideline carefully and decide on what you want.
 
 1. Light cars are, for me at least, vehicles without much armor and/or clearly exposed turret gunners. To add them to the faction class, simply create a `lightCars[]` property array just like with the infantry and add your classes.
 ```cpp
